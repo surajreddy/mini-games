@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)">
+  <title>Memory match · Mini Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <a class="back" href="../" aria-label="Back to all games">‹ Games</a>
+      <h1>Memory match</h1>
+    </header>
+
+    <div class="segmented" role="radiogroup" aria-label="Board size">
+      <button type="button" role="radio" data-size="4x4">4 × 4</button>
+      <button type="button" role="radio" data-size="4x5">4 × 5</button>
+    </div>
+
+    <section class="scores" aria-label="Scores">
+      <div class="score-box">
+        <span class="label">Moves</span>
+        <span class="value" id="moves">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">Time</span>
+        <span class="value" id="time">0:00</span>
+      </div>
+      <div class="score-box">
+        <span class="label">Best</span>
+        <span class="value" id="best">–</span>
+      </div>
+    </section>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <div class="board" id="board" role="grid" aria-label="Cards"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="new-game" type="button">New game</button>
+    </div>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
