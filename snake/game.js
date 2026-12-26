@@ -34,6 +34,9 @@
   function readNumber(key) {
     try { return parseInt(localStorage.getItem(key), 10) || 0; } catch (e) { return 0; }
   }
+  function readRaw(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
   function write(key, value) {
     try { localStorage.setItem(key, String(value)); } catch (e) { /* private mode */ }
   }
@@ -301,7 +304,8 @@
 
   // ---------- Start ----------
 
-  setDpad(readNumber(DPAD_KEY) === 1);
+  // Buttons show unless the player has hidden them.
+  setDpad(readRaw(DPAD_KEY) !== "0");
   newGame();
   resize();
   requestAnimationFrame(frame);
