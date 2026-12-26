@@ -1,0 +1,241 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --back-a: #8b5cf6;
+  --back-b: #06b6d4;
+  --face: #ffffff;
+  --matched: #dcfce7;
+  --accent: #8b5cf6;
+
+  --width: min(92vw, 420px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --panel: #1e293b;
+    --border: #334155;
+    --back-a: #7c3aed;
+    --back-b: #0891b2;
+    --face: #1e293b;
+    --matched: #14532d;
+    --accent: #a78bfa;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: var(--width);
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.top h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 8px 4px;
+}
+
+/* Size picker */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.segmented button {
+  flex: 1;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.segmented button[aria-checked="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.segmented button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 1px; }
+
+/* Scores */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.score-box .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.score-box .value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 10px 0;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/*
+  Board. Cards are a little taller than wide (4:5). The board is as wide as
+  the app, unless that would make it too tall for the screen, in which case
+  it shrinks so every row fits without scrolling. 240px is roughly the
+  height of everything above and below the board.
+*/
+.board {
+  --cols: 4;
+  --rows: 4;
+  --gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gap);
+  width: min(var(--width), calc((100vh - 240px) * var(--cols) / var(--rows) * 0.8));
+  width: min(var(--width), calc((100dvh - 240px) * var(--cols) / var(--rows) * 0.8));
+  min-width: min(260px, 92vw);
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  perspective: 600px;
+}
+.card:disabled { cursor: default; }
+.card:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; border-radius: 12px; }
+
+.card .inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+.card.up .inner,
+.card.matched .inner { transform: rotateY(180deg); }
+
+.card .side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card .back {
+  background: linear-gradient(135deg, var(--back-a), var(--back-b));
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+.card .back::after {
+  content: "?";
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.55);
+}
+.card .front {
+  transform: rotateY(180deg);
+  background: var(--face);
+  border: 1px solid var(--border);
+  font-size: clamp(1.5rem, calc(var(--width) / var(--cols) * 0.5), 3rem);
+  line-height: 1;
+}
+.card.matched .front {
+  background: var(--matched);
+  animation: pop 0.35s ease 0.25s both;
+}
+.card.miss .front { animation: shake 0.35s ease 0.25s both; }
+
+@keyframes pop {
+  50% { transform: rotateY(180deg) scale(1.08); }
+}
+@keyframes shake {
+  25% { transform: rotateY(180deg) translateX(-4px); }
+  75% { transform: rotateY(180deg) translateX(4px); }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .inner { transition: none; }
+  .card.matched .front, .card.miss .front { animation: none; }
+}
