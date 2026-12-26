@@ -11,9 +11,9 @@
   };
   var OPPOSITE = { up: "down", down: "up", left: "right", right: "left" };
 
-  var START_MS = 240; // time per step at the start (about 4 moves a second)
-  var MIN_MS = 120;   // fastest the game gets (about 8 moves a second)
-  var SPEED_UP = 2;   // ms taken off per food eaten
+  var START_MS = 480; // time per step at the start (about 2 moves a second)
+  var MIN_MS = 240;   // fastest the game gets (about 4 moves a second)
+  var SPEED_UP = 4;   // ms taken off per food eaten (top speed after 60 bites)
   var MAX_QUEUE = 2;  // turns remembered between steps, so quick swipes aren't lost
 
   function createGame(cols, rows, rng) {
