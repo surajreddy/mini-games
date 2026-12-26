@@ -30,6 +30,7 @@ index.html     the games dashboard (plain HTML and CSS, no build step)
 | Tic-tac-toe | [`tic-tac-toe/`](tic-tac-toe/) | Plain HTML, CSS, JS | Tap a square |
 | Snake | [`snake/`](snake/) | Canvas, plain JS | Swipe, arrow keys, WASD or on-screen buttons |
 | Memory match | [`memory-match/`](memory-match/) | Plain HTML, CSS, JS | Tap a card |
+| Whack-a-mole | [`whack-a-mole/`](whack-a-mole/) | Plain HTML, CSS, JS | Tap a hole, or keys 1 to 9 |
 
 2048 saves your best score and your current game in the browser, so a reload picks up where you left off.
 
@@ -38,6 +39,8 @@ Tic-tac-toe plays the computer at Easy (random), Medium (wins and blocks, but mi
 Snake saves your best score. It speeds up a little with each bite and pauses when you switch away. Tap **Show buttons** for an on-screen d-pad.
 
 Memory match deals a 4 × 4 or 4 × 5 board of picture cards. It counts moves (one move is two cards turned over) and time, and keeps a best score for each board size, fewest moves first, then fastest time. Its rules are in `memory-match/logic.js`, with checks you can run with `node memory-match/test.js`.
+
+Whack-a-mole plays 30-second rounds on a 3 × 3 grid. Tap 🐹 for 1 point and the rare 🌟 for 3, but a 💣 costs 2. Critters pop up faster, hide sooner and come out more at a time as the round goes on. It saves your best score, pauses when you switch away, and buzzes on a hit where the phone supports it. Its rules are in `whack-a-mole/logic.js`, with checks you can run with `node whack-a-mole/test.js`.
 
 ## Running it
 
