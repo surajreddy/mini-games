@@ -1,0 +1,201 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --board: #cbd5e1;
+  --cell: #ffffff;
+  --x: #0ea5e9;
+  --o: #ec4899;
+  --win: #fde68a;
+
+  --size: min(92vw, 420px, 52vh);
+  --gap: calc(var(--size) * 0.03);
+  --radius: calc(var(--size) * 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --panel: #1e293b;
+    --border: #334155;
+    --board: #334155;
+    --cell: #1e293b;
+    --x: #38bdf8;
+    --o: #f472b6;
+    --win: #713f12;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: var(--size);
+  min-width: min(300px, 92vw);
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.top h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 8px 4px;
+}
+
+/* Mode and level pickers */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.segmented[hidden] { display: none; }
+.segmented button {
+  flex: 1;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.segmented button[aria-checked="true"] {
+  background: #0ea5e9;
+  color: #fff;
+}
+.segmented button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 1px; }
+
+/* Scores */
+.scores {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.score-box .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.score-box .value { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-box.x .value { color: var(--x); }
+.score-box.o .value { color: var(--o); }
+
+.status {
+  min-height: 1.5em;
+  margin: 12px 0;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  width: var(--size);
+  min-width: min(300px, 92vw);
+  aspect-ratio: 1;
+  padding: var(--gap);
+  border-radius: calc(var(--radius) * 1.4);
+  background: var(--board);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cell);
+  font: inherit;
+  font-weight: 800;
+  font-size: calc(var(--size) * 0.2);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.cell:disabled { cursor: default; }
+.cell:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.cell[data-mark="X"] { color: var(--x); }
+.cell[data-mark="O"] { color: var(--o); }
+.cell .mark { animation: drop 160ms ease-out both; }
+.cell.win { background: var(--win); }
+.board.done .cell:not(.win) .mark { opacity: 0.45; }
+
+@keyframes drop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell .mark { animation: none; }
+  .cell { transition: none; }
+}
