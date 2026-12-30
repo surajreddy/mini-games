@@ -22,6 +22,10 @@ index.html     the games dashboard (plain HTML and CSS, no build step)
 2. In the root `index.html`, copy one `<li>` card and point its link at `snake/`.
 3. Keep it playable on a phone: touch controls, no page scroll while playing, works in portrait.
 
+## App icon and install
+
+The dashboard has a web app manifest (`manifest.webmanifest`), so it can be added to a phone's home screen and opens full screen like an app. The icon is the 🎳 bowling emoji (Noto Color Emoji), saved as PNGs in `icons/` (192 and 512, plain and maskable, plus a 180 Apple touch icon) and as `favicon.ico`. Every game page uses the same favicon. All paths are relative, so it works on GitHub Pages and on a custom domain.
+
 ## Games
 
 | Game | Folder | Tech | Controls |
